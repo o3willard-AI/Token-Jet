@@ -4,7 +4,7 @@
 # Example: token-jet-connect 192.168.101.10 sblanken
 
 set -e
-: "${JETSON_PASSWORD:?Set JETSON_PASSWORD in your environment (source from KeePass); do not hardcode}"
+: "${JETSON_PASS:?Set JETSON_PASS in your environment (source from KeePass); do not hardcode}"
 
 JETSON_IP="${1:?Usage: token-jet-connect <jetson-ip> [user]}"
 JETSON_USER="${2:-sblanken}"
@@ -37,7 +37,7 @@ echo ""
 echo "→ Checking SSH to ${JETSON_USER}@${JETSON_IP}..."
 if ! ssh -o ConnectTimeout=5 -o BatchMode=yes "${JETSON_USER}@${JETSON_IP}" 'echo ok' >/dev/null 2>&1; then
     echo "  Key-based SSH not set up. Testing password..."
-    if ! sshpass -p "$JETSON_PASSWORD" ssh -o ConnectTimeout=5 "${JETSON_USER}@${JETSON_IP}" 'echo ok' >/dev/null 2>&1; then
+    if ! sshpass -p "$JETSON_PASS" ssh -o ConnectTimeout=5 "${JETSON_USER}@${JETSON_IP}" 'echo ok' >/dev/null 2>&1; then
         echo "  ✗ Cannot SSH to Jetson. Set up SSH keys or check credentials."
         exit 1
     fi
@@ -96,7 +96,7 @@ if [ "$USE_SSHPASS" = "1" ]; then
 #!/bin/bash
 # Auto-started by token-jet-opencode. Keeps tunnel alive.
 if ! nc -z localhost 1234 2>/dev/null; then
-    sshpass -p "$JETSON_PASSWORD" ssh -o StrictHostKeyChecking=no -f -N \
+    sshpass -p "$JETSON_PASS" ssh -o StrictHostKeyChecking=no -f -N \
         -L 1234:${JETSON_IP}:1234 ${JETSON_USER}@${JETSON_IP} 2>/dev/null
 fi
 TUNNEL
