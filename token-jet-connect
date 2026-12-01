@@ -37,7 +37,7 @@ echo ""
 echo "→ Checking SSH to ${JETSON_USER}@${JETSON_IP}..."
 if ! ssh -o ConnectTimeout=5 -o BatchMode=yes "${JETSON_USER}@${JETSON_IP}" 'echo ok' >/dev/null 2>&1; then
     echo "  Key-based SSH not set up. Testing password..."
-    if ! sshpass -p "$JETSON_PASS" ssh -o ConnectTimeout=5 "${JETSON_USER}@${JETSON_IP}" 'echo ok' >/dev/null 2>&1; then
+    if ! sshpass -p "\$JETSON_PASS" ssh -o ConnectTimeout=5 "${JETSON_USER}@${JETSON_IP}" 'echo ok' >/dev/null 2>&1; then
         echo "  ✗ Cannot SSH to Jetson. Set up SSH keys or check credentials."
         exit 1
     fi
@@ -67,7 +67,7 @@ else
     npm install -g opencode-ai 2>&1 | tail -1 || true
     if ! command -v opencode >/dev/null 2>&1; then
         echo "  Global install needs sudo. Trying with sudo..."
-        echo "101abn" | sudo -S npm install -g opencode-ai 2>&1 | tail -3
+        echo "$JETSON_PASS" | sudo -S npm install -g opencode-ai 2>&1 | tail -3
     fi
     echo "  ✓ OpenCode $(opencode --version 2>&1 | head -1) installed"
 fi
@@ -109,7 +109,7 @@ if ! nc -z localhost 1234 2>/dev/null; then
 fi
 TUNNEL
 fi
-chmod +x ~/bin/token-jet-ensure-tunnel
+chmod 700 ~/bin/token-jet-ensure-tunnel
 echo "  ✓ Tunnel launcher: ~/bin/token-jet-ensure-tunnel"
 
 # 8. Create OpenCode wrapper
