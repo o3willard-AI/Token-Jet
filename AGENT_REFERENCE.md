@@ -11,7 +11,7 @@ Token-Jet deploys a self-contained local AI server on a **Jetson Orin Nano 8 GB*
 
 **Live deployment target:**
 - Jetson IP: `192.168.101.91` (Wi-Fi/Ethernet) or `192.168.55.1` (USB)
-- SSH user: `jetuser` / password: `101abn`
+- SSH user: `jetuser` / password: `<REDACTED — fetch from KeePass>`
 - Repo clone on Jetson: `~/Token-Jet`
 
 ---
@@ -271,7 +271,7 @@ rm -f "$TMPF"
 - `${JETSON_USER}` → expanded by local shell (intentional — injects username)
 - `\$VAR` → escaped; expanded by the remote shell
 - `\$(...)` → escaped; executed by the remote shell
-- Single quotes inside double-quoted strings are literal chars — used to shell-quote values on the remote (e.g., `echo '${JETSON_PASS}' | sudo -S` becomes `echo '101abn' | sudo -S` on the remote)
+- Single quotes inside double-quoted strings are literal chars — used to shell-quote values on the remote (e.g., `echo '${JETSON_PASS}' | sudo -S` becomes `echo '<REDACTED — fetch from KeePass>' | sudo -S` on the remote)
 
 ---
 

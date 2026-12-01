@@ -18,7 +18,7 @@ Token-Jet turns an NVIDIA Jetson Orin Nano 8GB into a self-contained local LLM i
 - Three auto-starting systemd user services: inference server, pi-web browser UI, dufs file share
 
 **Target device:** Jetson Orin Nano 8GB, JetPack 6.x, Ubuntu 24.04, Python 3.12.3  
-**Default Jetson credentials:** user `jetuser`, password `101abn`, sudo password `101abn`
+**Default Jetson credentials:** user `jetuser`, password `<REDACTED — fetch from KeePass>`, sudo password `<REDACTED — fetch from KeePass>`
 
 ---
 
@@ -165,7 +165,7 @@ A [Textual](https://textual.textualize.io/) Python dashboard. Installed into a v
 ssh jetuser@192.168.101.91 "cd ~/Token-Jet && git pull && ./scripts/install-local.sh --upgrade"
 
 # Option B: scp individual screen files for quick iteration
-sshpass -p '101abn' scp tui/token_jet_tui/screens/model_browser_screen.py \
+sshpass -p '<REDACTED — fetch from KeePass>' scp tui/token_jet_tui/screens/model_browser_screen.py \
   jetuser@192.168.101.91:~/.local/share/token-jet/venv/lib/python3.12/site-packages/token_jet_tui/screens/
 ```
 
@@ -289,7 +289,7 @@ Run directly on the Jetson. Idempotent; safe to re-run as `--upgrade`.
 Remote variant — run from a workstation. SSHes into the Jetson and performs equivalent steps. Useful for initial provisioning before SSH keys are set up.
 
 ```bash
-./scripts/install.sh --host 192.168.101.91 --user jetuser --pass 101abn
+./scripts/install.sh --host 192.168.101.91 --user jetuser --pass <REDACTED — fetch from KeePass>
 ./scripts/install.sh --host 192.168.101.91 --upgrade --self-update  # pull latest + re-exec
 ```
 
@@ -421,41 +421,41 @@ Stored at `~/models/` on the Jetson. Downloaded via the TUI (`Ctrl+D`) or manual
 ### Deploy `jetson-infer` changes
 
 ```bash
-sshpass -p '101abn' scp jetson-infer jetuser@192.168.101.91:~/bin/jetson-infer
-sshpass -p '101abn' ssh jetuser@192.168.101.91 "systemctl --user restart jetson-infer"
+sshpass -p '<REDACTED — fetch from KeePass>' scp jetson-infer jetuser@192.168.101.91:~/bin/jetson-infer
+sshpass -p '<REDACTED — fetch from KeePass>' ssh jetuser@192.168.101.91 "systemctl --user restart jetson-infer"
 ```
 
 ### Deploy pi extension changes
 
 ```bash
 # jetson-provider.ts
-sshpass -p '101abn' scp pi/jetson-provider.ts jetuser@192.168.101.91:~/.pi/agent/extensions/jetson-provider.ts
+sshpass -p '<REDACTED — fetch from KeePass>' scp pi/jetson-provider.ts jetuser@192.168.101.91:~/.pi/agent/extensions/jetson-provider.ts
 
 # wifi-manager.ts
-sshpass -p '101abn' scp pi/wifi-manager.ts jetuser@192.168.101.91:~/.pi/agent/extensions/wifi-manager.ts
+sshpass -p '<REDACTED — fetch from KeePass>' scp pi/wifi-manager.ts jetuser@192.168.101.91:~/.pi/agent/extensions/wifi-manager.ts
 
 # wifi.py backend
-sshpass -p '101abn' scp pi/wifi-manager/wifi.py jetuser@192.168.101.91:~/Token-Jet/pi/wifi-manager/wifi.py
+sshpass -p '<REDACTED — fetch from KeePass>' scp pi/wifi-manager/wifi.py jetuser@192.168.101.91:~/Token-Jet/pi/wifi-manager/wifi.py
 
 # Restart pi-web to pick up extension changes
-sshpass -p '101abn' ssh jetuser@192.168.101.91 "systemctl --user restart pi-web"
+sshpass -p '<REDACTED — fetch from KeePass>' ssh jetuser@192.168.101.91 "systemctl --user restart pi-web"
 ```
 
 ### Deploy settings.json
 
 ```bash
-sshpass -p '101abn' scp pi/settings.json jetuser@192.168.101.91:~/.pi/agent/settings.json
-sshpass -p '101abn' ssh jetuser@192.168.101.91 "systemctl --user restart pi-web"
+sshpass -p '<REDACTED — fetch from KeePass>' scp pi/settings.json jetuser@192.168.101.91:~/.pi/agent/settings.json
+sshpass -p '<REDACTED — fetch from KeePass>' ssh jetuser@192.168.101.91 "systemctl --user restart pi-web"
 ```
 
 ### Deploy TUI changes
 
 ```bash
 # Full upgrade (rebuilds everything — slow)
-sshpass -p '101abn' ssh jetuser@192.168.101.91 "cd ~/Token-Jet && git pull && ./scripts/install-local.sh --upgrade"
+sshpass -p '<REDACTED — fetch from KeePass>' ssh jetuser@192.168.101.91 "cd ~/Token-Jet && git pull && ./scripts/install-local.sh --upgrade"
 
 # Fast: scp individual screen files
-sshpass -p '101abn' scp tui/token_jet_tui/screens/SCREENFILE.py \
+sshpass -p '<REDACTED — fetch from KeePass>' scp tui/token_jet_tui/screens/SCREENFILE.py \
   jetuser@192.168.101.91:~/.local/share/token-jet/venv/lib/python3.12/site-packages/token_jet_tui/screens/
 ```
 
@@ -471,7 +471,7 @@ The GitHub PAT is stored in the project memory file. Rotate it periodically via 
 
 ```bash
 # From workstation
-sshpass -p '101abn' ssh jetuser@192.168.101.91 "jetson-infer status"
+sshpass -p '<REDACTED — fetch from KeePass>' ssh jetuser@192.168.101.91 "jetson-infer status"
 
 # From Jetson directly
 journalctl --user -u jetson-infer -f
@@ -482,14 +482,14 @@ tail -f /tmp/jetson-watchdog.log
 ### Check all services
 
 ```bash
-sshpass -p '101abn' ssh jetuser@192.168.101.91 \
+sshpass -p '<REDACTED — fetch from KeePass>' ssh jetuser@192.168.101.91 \
   "systemctl --user status jetson-infer pi-web dufs --no-pager"
 ```
 
 ### Diagnose USB tether
 
 ```bash
-sshpass -p '101abn' ssh jetuser@192.168.101.91 "jetson-infer usb-status"
+sshpass -p '<REDACTED — fetch from KeePass>' ssh jetuser@192.168.101.91 "jetson-infer usb-status"
 ```
 
 ---
