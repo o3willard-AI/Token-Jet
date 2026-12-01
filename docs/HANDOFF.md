@@ -554,7 +554,8 @@ Workstation (192.168.101.X)
                           └── :30140
 ```
 
-**WiFi credentials (Jetson):** SSID `Verizon-5G-Home-A60A`<REDACTED — fetch from KeePass>`101airassault`  
+**WiFi credentials (Jetson):** SSID `Verizon-5G-Home-A60A` / passphrase: <REDACTED — fetch from KeePass>  
+
 **Static DHCP reservation:** MAC → `192.168.101.91`
 
 ---
